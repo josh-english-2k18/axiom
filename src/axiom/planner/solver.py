@@ -185,14 +185,17 @@ class ReferencePOMDPSolver:
                 rem_lb -= p_y * c_lb0
                 child_cap = (cutoff - acc_lb - rem_lb) / p_y
                 if child_cap <= c_lb0 + 1e-12:
-                    acc_lb += p_y * c_lb0
+                    acc_lb += p_y * c_lb0 + rem_lb
+                    rem_lb = 0.0
                     acc_ub = float("inf")
                     pruned = True
                     break
                 c_lb, c_ub, _ = self._search(child_state, depth_left - 1, child_cap)
                 acc_lb += p_y * c_lb
                 acc_ub += p_y * c_ub
-                if acc_lb >= cutoff - 1e-12:
+                if acc_lb + rem_lb >= cutoff - 1e-12:
+                    acc_lb += rem_lb
+                    rem_lb = 0.0
                     pruned = True
                     break
 

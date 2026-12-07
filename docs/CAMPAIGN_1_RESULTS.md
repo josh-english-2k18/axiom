@@ -1,4 +1,7 @@
-# Campaign 1 — Empirical Calibration, Chernoff Audit, and Policy Shootout vs. $V^*$
+# Campaign 1 (Exploratory) — Empirical Calibration, Chernoff Audit, and Policy Shootout vs. $V^*$
+
+> **Experimental Status: EXPLORATORY (Historical Baseline).**
+> During Campaign 1, instrumentation defects (`A18` Dynamo counter, `A22` DDP barrier), solver caching (`solver.py`), and loss-scale / rollout parameters were discovered and iteratively refined (see [DEVELOPMENT_DISCOVERY_LEDGER.md](DEVELOPMENT_DISCOVERY_LEDGER.md)). All Campaign 1 artifacts are preserved immutably as exploratory evidence; confirmatory hypothesis testing is performed separately under pre-registered frozen configurations in Campaign 2.
 
 **Date:** 2026-12-07
 **Lab Hardware:** Apple MacBook Pro (M4 Max, 40-core GPU / Metal 4, 128 GiB RAM) + Linux GPU workstation (Threadripper PRO 3995WX + 2× NVIDIA RTX 4090, CUDA 13.0, Triton 3.8.0, NCCL 2.30.7).

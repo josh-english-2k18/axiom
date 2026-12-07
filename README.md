@@ -22,7 +22,11 @@ where $R(b) = \min_{d \in D} \sum_{f \in F} b(f) L(d, f)$ is the terminal decisi
 - [docs/MATH_SPEC.md](docs/MATH_SPEC.md) — formal mathematical model, action semantics, solver bounds, and recursive learning formulation
 - [docs/BENCHMARK_SPEC.md](docs/BENCHMARK_SPEC.md) — 16-fault × 24-action benchmark design, symptom clusters, calibration protocol, and blinding contract
 - [docs/HARDWARE_INVENTORY.md](docs/HARDWARE_INVENTORY.md) — verified heterogeneous lab topology (Apple M4 Max + Linux dual RTX 4090)
-- [docs/CAMPAIGN_1_RESULTS.md](docs/CAMPAIGN_1_RESULTS.md) — first empirical results: 4,016-run heterogeneous calibration, Chernoff audit, 3-regime `P0`–`P5` shootout vs. certified $V^*$, and 13/13 live blinded 2×4090 fault diagnosis
+- [docs/DEVELOPMENT_DISCOVERY_LEDGER.md](docs/DEVELOPMENT_DISCOVERY_LEDGER.md) — auditable record of 5 real instrumentation, DPI, smoothing, and solver defects exposed during development
+- [docs/CAMPAIGN_1_RESULTS.md](docs/CAMPAIGN_1_RESULTS.md) — exploratory Campaign 1 baseline: 4,016-run heterogeneous calibration, Chernoff audit, 3-regime shootout, and 13/13 live blinded 2×4090 diagnosis
+- [docs/STUDY_1_OBSERVABILITY.md](docs/STUDY_1_OBSERVABILITY.md) — Study 1: empirical diagnostic information loss ($\mathcal{D}_v$) measured in bits on live 1×/2× RTX 4090 + optimal probe placement
+- [docs/STUDY_2_CALIBRATION_AND_CAMPAIGN2.md](docs/STUDY_2_CALIBRATION_AND_CAMPAIGN2.md) — Study 2: square-root adaptive calibration law (`59.9%` risk drop) + exact zero-gap $V^*$ escalation phase-transition curve
+- [docs/STUDY_3_FACTORIAL_AND_METAREASONING.md](docs/STUDY_3_FACTORIAL_AND_METAREASONING.md) — Study 3: economic metareasoning, 6-cell factorial `gemma4:26b`/AXIOM composition ($S_{\text{interaction}} = +68.89$), and open-world executable knowledge ($-27.8\%$ exact $V^*$)
 - `src/axiom/`
   - `core/` — typed schemas for hypotheses, actions, observations, dual cost accounting (compute + inference), belief states, and evidence ledgers
   - `harness/` — reproducible local (macOS CPU/MPS) and remote (`lambda-vector-ai` CUDA/Triton/DDP) execution runners

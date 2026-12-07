@@ -369,3 +369,72 @@ def test_reference_solver_exactness_and_executable_knowledge_monotonicity() -> N
     assert res_ext.exact
     # Expanding A with a cheaper probe MUST strictly lower V*(b0)
     assert res_ext.upper_bound < res_base.lower_bound
+
+
+def test_reference_solver_matches_brute_force_dp_on_random_channels() -> None:
+    """Verify Branch-and-Bound solver equals exact brute-force DP across random noisy channels."""
+    rng = np.random.default_rng(2026)
+    loss = LossMatrix(
+        decision_ids=["ACCEPT", "DIAGNOSE:F1", "DIAGNOSE:F2", "ESCALATE"],
+        state_ids=["H0", "F1", "F2"],
+        matrix=[
+            [0.0, 80.0, 80.0],
+            [15.0, 0.0, 35.0],
+            [15.0, 35.0, 0.0],
+            [8.0, 10.0, 10.0],
+        ],
+    )
+    for trial in range(5):
+        actions = [
+            ActionSpec(
+                action_id=f"A{i}",
+                name=f"a{i}",
+                level=HierarchyLevel.L0,
+                target=TargetBackend.CUDA_GPU0,
+                repeatability=Repeatability.ONCE if i < 2 else Repeatability.REPEATABLE,
+                max_repeats=1 if i < 2 else 2,
+                nominal_cost=float(rng.uniform(0.2, 1.5)),
+                description="",
+                outcome_alphabet=("P", "B", "F"),
+            )
+            for i in range(3)
+        ]
+        raw = rng.dirichlet([0.6, 0.6, 0.6], size=(3, 3))
+        ch = ObservationChannel(state_ids=["H0", "F1", "F2"], action_specs=actions, probs=raw)
+        b0 = rng.dirichlet([1.0, 1.0, 1.0])
+        s0 = PlannerState(belief=b0, action_counts=(0, 0, 0), remaining_budget=4.0)
+
+        res = ReferencePOMDPSolver(ch, loss, max_depth=3).solve(s0)
+
+        def brute_dp(
+            st: PlannerState,
+            depth: int,
+            acts: list[ActionSpec] = actions,
+            chan: ObservationChannel = ch,
+        ) -> float:
+            r, _, _ = loss.terminal_risk(st.belief)
+            if depth == 0:
+                return r
+            best = r
+            for a_i in admissible_actions(st, acts):
+                c = acts[a_i].nominal_cost
+                nc = list(st.action_counts)
+                nc[a_i] += 1
+                q = c
+                for y_i in range(3):
+                    post, py = chan.bayes_update(st.belief, a_i, y_i)
+                    if py <= 1e-12:
+                        continue
+                    q += py * brute_dp(
+                        PlannerState(post, tuple(nc), st.remaining_budget - c, st.steps_taken + 1),
+                        depth - 1,
+                        acts,
+                        chan,
+                    )
+                best = min(best, q)
+            return best
+
+        exact_v = brute_dp(s0, 3)
+        assert res.exact, f"Trial {trial} not exact"
+        assert res.lower_bound == pytest.approx(exact_v, abs=1e-7)
+        assert res.upper_bound == pytest.approx(exact_v, abs=1e-7)

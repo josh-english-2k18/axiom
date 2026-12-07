@@ -1,0 +1,897 @@
+{
+  "channel_source": "experiments/channel_heterogeneous_v1.json",
+  "sqrt_plan_b600": {
+    "item_ids": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23"
+    ],
+    "counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "weights": [
+      382.33333333333337,
+      7146.666666666667,
+      146.66666666666669,
+      6158.333333333333,
+      160.55555555555557,
+      160.0,
+      8.0,
+      5658.333333333333,
+      6146.666666666667,
+      3575.7201646090534,
+      163.33333333333337,
+      4658.333333333333,
+      155.55555555555557,
+      1307.2,
+      1422.2222222222222,
+      646.6666666666667,
+      4667.222222222223,
+      4155.555555555556,
+      1735.1020408163265,
+      2646.6666666666665,
+      3.786008230452676,
+      1735.1020408163265,
+      146.66666666666666,
+      194.44444444444446
+    ],
+    "unit_costs": [
+      1.1072,
+      0.8944,
+      0.7056,
+      3.3376,
+      0.48,
+      0.48,
+      1.1264,
+      0.6736,
+      3.6608,
+      0.48,
+      4.9472,
+      6.4976,
+      6.6912,
+      32.7696,
+      4.7408,
+      23.0848,
+      62.4272,
+      32.7616,
+      39.816,
+      16.5856,
+      6.6832,
+      19.472,
+      43.2896,
+      67.1536
+    ],
+    "total_cost": 1139.5968,
+    "budget": 600.0,
+    "predicted_risk": 10636.226495338877,
+    "lambda_star": Infinity
+  },
+  "allocation_benchmark": [
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 150.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.41193208333333,
+      "std_downstream_total_cost": 3.4723241173524904,
+      "mean_spurious_healthy_chernoff": 0.02269524918412912,
+      "mean_resolution_rate": 0.32888257575757573
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 150.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 33.660581979166665,
+      "std_downstream_total_cost": 3.2881426670594904,
+      "mean_spurious_healthy_chernoff": 0.028473287867051934,
+      "mean_resolution_rate": 0.35539529914529916
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 150.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.09221791666666,
+      "std_downstream_total_cost": 1.7834346195501494,
+      "mean_spurious_healthy_chernoff": 0.034578490126234776,
+      "mean_resolution_rate": 0.33369273879142297
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 150.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 33.952402187500006,
+      "std_downstream_total_cost": 2.3539959953673995,
+      "mean_spurious_healthy_chernoff": 0.04613456749208044,
+      "mean_resolution_rate": 0.3456771664008506
+    },
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 300.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.94190916666667,
+      "std_downstream_total_cost": 2.253767861812789,
+      "mean_spurious_healthy_chernoff": 0.03326827814093035,
+      "mean_resolution_rate": 0.2829335016835017
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 300.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.299247916666666,
+      "std_downstream_total_cost": 2.3929548348477407,
+      "mean_spurious_healthy_chernoff": 0.044407449959213814,
+      "mean_resolution_rate": 0.31979166666666664
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 300.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.21782666666667,
+      "std_downstream_total_cost": 3.669906230986305,
+      "mean_spurious_healthy_chernoff": 0.03171954208330912,
+      "mean_resolution_rate": 0.3279566498316498
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 300.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.26378770833333,
+      "std_downstream_total_cost": 3.3924791448694895,
+      "mean_spurious_healthy_chernoff": 0.012687907875904717,
+      "mean_resolution_rate": 0.33599537037037036
+    },
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 600.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 33.931425104166664,
+      "std_downstream_total_cost": 2.5009692102801138,
+      "mean_spurious_healthy_chernoff": 0.01691721050120629,
+      "mean_resolution_rate": 0.3392361111111111
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 600.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.73414458333333,
+      "std_downstream_total_cost": 3.479202779032829,
+      "mean_spurious_healthy_chernoff": 0.023260936832705966,
+      "mean_resolution_rate": 0.32853835978835977
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 600.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 33.25644916666666,
+      "std_downstream_total_cost": 3.362469105102815,
+      "mean_spurious_healthy_chernoff": 0.016917210501206273,
+      "mean_resolution_rate": 0.31527777777777777
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 600.0,
+      "actual_cal_cost": 759.7312,
+      "mean_downstream_total_cost": 34.37164020833334,
+      "std_downstream_total_cost": 3.5151830851849337,
+      "mean_spurious_healthy_chernoff": 0.026924551809430694,
+      "mean_resolution_rate": 0.3391203703703703
+    },
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 1200.0,
+      "actual_cal_cost": 1139.5968,
+      "mean_downstream_total_cost": 33.63401729166667,
+      "std_downstream_total_cost": 1.7638885976644885,
+      "mean_spurious_healthy_chernoff": 0.035056484846434824,
+      "mean_resolution_rate": 0.3386574074074074
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 1200.0,
+      "actual_cal_cost": 1199.8496,
+      "mean_downstream_total_cost": 33.13475625,
+      "std_downstream_total_cost": 3.053373110459879,
+      "mean_spurious_healthy_chernoff": 0.009357757295609713,
+      "mean_resolution_rate": 0.3498397435897436
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 1200.0,
+      "actual_cal_cost": 1199.9916,
+      "mean_downstream_total_cost": 33.29076489583334,
+      "std_downstream_total_cost": 2.9892485370602415,
+      "mean_spurious_healthy_chernoff": 0.017303601352913024,
+      "mean_resolution_rate": 0.35758627946127947
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 1200.0,
+      "actual_cal_cost": 1199.9916,
+      "mean_downstream_total_cost": 33.97121385416667,
+      "std_downstream_total_cost": 2.393641797167607,
+      "mean_spurious_healthy_chernoff": 0.02228189075091272,
+      "mean_resolution_rate": 0.34272186147186146
+    }
+  ],
+  "escalation_phase_transition": [
+    {
+      "loss_scale": 0.5,
+      "l_esc_fault": 5.0,
+      "l_fn_crit": 50.0,
+      "v_star_h3_exact": true,
+      "v_star_h3_lb": 4.117731510014789,
+      "v_star_h3_ub": 4.117731510014789,
+      "summaries": {
+        "P0_STATIC": {
+          "policy_id": "P0_STATIC",
+          "episodes": 300,
+          "mean_total_cost": 4.387568333333334,
+          "ci95_total_cost": [
+            3.980742258333334,
+            4.780365483333334
+          ],
+          "mean_execution_cost": 0.7775683333333336,
+          "mean_terminal_loss": 3.61,
+          "mean_steps": 10.65,
+          "exact_accuracy": 0.3333333333333333,
+          "escalation_rate": 0.6133333333333333,
+          "false_positive_rate": 0.0784313725490196,
+          "false_negative_rate": 0.0
+        },
+        "P1_GREEDY_IG": {
+          "policy_id": "P1_GREEDY_IG",
+          "episodes": 300,
+          "mean_total_cost": 6.048511,
+          "ci95_total_cost": [
+            5.43844335,
+            6.593967908333333
+          ],
+          "mean_execution_cost": 3.728511,
+          "mean_terminal_loss": 2.32,
+          "mean_steps": 9.703333333333333,
+          "exact_accuracy": 0.5433333333333333,
+          "escalation_rate": 0.43,
+          "false_positive_rate": 0.0392156862745098,
+          "false_negative_rate": 0.0
+        },
+        "P2_EVSI": {
+          "policy_id": "P2_EVSI",
+          "episodes": 300,
+          "mean_total_cost": 3.792723,
+          "ci95_total_cost": [
+            3.434871616666667,
+            4.130634583333332
+          ],
+          "mean_execution_cost": 0.9560563333333334,
+          "mean_terminal_loss": 2.8366666666666664,
+          "mean_steps": 7.193333333333333,
+          "exact_accuracy": 0.43333333333333335,
+          "escalation_rate": 0.55,
+          "false_positive_rate": 0.0392156862745098,
+          "false_negative_rate": 0.0
+        },
+        "P3_EC2": {
+          "policy_id": "P3_EC2",
+          "episodes": 300,
+          "mean_total_cost": 8.14688,
+          "ci95_total_cost": [
+            7.26007305,
+            8.899492949999999
+          ],
+          "mean_execution_cost": 5.938546666666667,
+          "mean_terminal_loss": 2.2083333333333335,
+          "mean_steps": 9.43,
+          "exact_accuracy": 0.6066666666666667,
+          "escalation_rate": 0.3433333333333333,
+          "false_positive_rate": 0.13725490196078433,
+          "false_negative_rate": 0.0
+        },
+        "P4_AXIOM_ROLLOUT": {
+          "policy_id": "P4_AXIOM_ROLLOUT",
+          "episodes": 300,
+          "mean_total_cost": 3.7289923333333337,
+          "ci95_total_cost": [
+            3.3620363166666674,
+            4.136075158333335
+          ],
+          "mean_execution_cost": 0.5656590000000001,
+          "mean_terminal_loss": 3.1633333333333336,
+          "mean_steps": 4.61,
+          "exact_accuracy": 0.38666666666666666,
+          "escalation_rate": 0.5933333333333334,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    {
+      "loss_scale": 1.0,
+      "l_esc_fault": 10.0,
+      "l_fn_crit": 100.0,
+      "v_star_h3_exact": true,
+      "v_star_h3_lb": 8.076034841981738,
+      "v_star_h3_ub": 8.076034841981738,
+      "summaries": {
+        "P0_STATIC": {
+          "policy_id": "P0_STATIC",
+          "episodes": 300,
+          "mean_total_cost": 8.321657333333334,
+          "ci95_total_cost": [
+            7.459305199999999,
+            9.235686858333334
+          ],
+          "mean_execution_cost": 0.8016573333333336,
+          "mean_terminal_loss": 7.52,
+          "mean_steps": 10.943333333333333,
+          "exact_accuracy": 0.3466666666666667,
+          "escalation_rate": 0.59,
+          "false_positive_rate": 0.0784313725490196,
+          "false_negative_rate": 0.0
+        },
+        "P1_GREEDY_IG": {
+          "policy_id": "P1_GREEDY_IG",
+          "episodes": 300,
+          "mean_total_cost": 8.846575333333334,
+          "ci95_total_cost": [
+            7.874430808333334,
+            9.860855625000001
+          ],
+          "mean_execution_cost": 3.7865753333333334,
+          "mean_terminal_loss": 5.06,
+          "mean_steps": 9.823333333333334,
+          "exact_accuracy": 0.5266666666666666,
+          "escalation_rate": 0.44666666666666666,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "P2_EVSI": {
+          "policy_id": "P2_EVSI",
+          "episodes": 300,
+          "mean_total_cost": 6.849763333333334,
+          "ci95_total_cost": [
+            6.115496966666667,
+            7.641531483333333
+          ],
+          "mean_execution_cost": 0.9997633333333332,
+          "mean_terminal_loss": 5.85,
+          "mean_steps": 7.34,
+          "exact_accuracy": 0.43333333333333335,
+          "escalation_rate": 0.5466666666666666,
+          "false_positive_rate": 0.0196078431372549,
+          "false_negative_rate": 0.0
+        },
+        "P3_EC2": {
+          "policy_id": "P3_EC2",
+          "episodes": 300,
+          "mean_total_cost": 11.177357,
+          "ci95_total_cost": [
+            9.946100916666667,
+            12.494440241666666
+          ],
+          "mean_execution_cost": 6.550690333333334,
+          "mean_terminal_loss": 4.626666666666667,
+          "mean_steps": 9.576666666666666,
+          "exact_accuracy": 0.6166666666666667,
+          "escalation_rate": 0.3233333333333333,
+          "false_positive_rate": 0.1568627450980392,
+          "false_negative_rate": 0.004016064257028112
+        },
+        "P4_AXIOM_ROLLOUT": {
+          "policy_id": "P4_AXIOM_ROLLOUT",
+          "episodes": 300,
+          "mean_total_cost": 6.549974666666667,
+          "ci95_total_cost": [
+            5.839702916666667,
+            7.215687383333334
+          ],
+          "mean_execution_cost": 0.8066413333333334,
+          "mean_terminal_loss": 5.743333333333333,
+          "mean_steps": 6.023333333333333,
+          "exact_accuracy": 0.4266666666666667,
+          "escalation_rate": 0.5566666666666666,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    {
+      "loss_scale": 2.5,
+      "l_esc_fault": 25.0,
+      "l_fn_crit": 250.0,
+      "v_star_h3_exact": true,
+      "v_star_h3_lb": 19.52202231505594,
+      "v_star_h3_ub": 19.52202231505594,
+      "summaries": {
+        "P0_STATIC": {
+          "policy_id": "P0_STATIC",
+          "episodes": 300,
+          "mean_total_cost": 18.46101433333333,
+          "ci95_total_cost": [
+            16.479566249999998,
+            20.29203775
+          ],
+          "mean_execution_cost": 0.8276810000000002,
+          "mean_terminal_loss": 17.633333333333333,
+          "mean_steps": 11.223333333333333,
+          "exact_accuracy": 0.35,
+          "escalation_rate": 0.6033333333333334,
+          "false_positive_rate": 0.0784313725490196,
+          "false_negative_rate": 0.0
+        },
+        "P1_GREEDY_IG": {
+          "policy_id": "P1_GREEDY_IG",
+          "episodes": 300,
+          "mean_total_cost": 17.171884,
+          "ci95_total_cost": [
+            14.917705750000001,
+            19.075525741666667
+          ],
+          "mean_execution_cost": 3.830217333333333,
+          "mean_terminal_loss": 13.341666666666667,
+          "mean_steps": 9.9,
+          "exact_accuracy": 0.52,
+          "escalation_rate": 0.42,
+          "false_positive_rate": 0.17647058823529413,
+          "false_negative_rate": 0.0
+        },
+        "P2_EVSI": {
+          "policy_id": "P2_EVSI",
+          "episodes": 300,
+          "mean_total_cost": 15.517461999999998,
+          "ci95_total_cost": [
+            14.025641400000001,
+            17.124073083333336
+          ],
+          "mean_execution_cost": 1.2257953333333333,
+          "mean_terminal_loss": 14.291666666666666,
+          "mean_steps": 7.476666666666667,
+          "exact_accuracy": 0.4166666666666667,
+          "escalation_rate": 0.57,
+          "false_positive_rate": 0.0196078431372549,
+          "false_negative_rate": 0.0
+        },
+        "P3_EC2": {
+          "policy_id": "P3_EC2",
+          "episodes": 300,
+          "mean_total_cost": 18.143529666666666,
+          "ci95_total_cost": [
+            15.766829341666666,
+            20.50123205
+          ],
+          "mean_execution_cost": 6.685196333333334,
+          "mean_terminal_loss": 11.458333333333334,
+          "mean_steps": 9.986666666666666,
+          "exact_accuracy": 0.6,
+          "escalation_rate": 0.33,
+          "false_positive_rate": 0.21568627450980393,
+          "false_negative_rate": 0.0
+        },
+        "P4_AXIOM_ROLLOUT": {
+          "policy_id": "P4_AXIOM_ROLLOUT",
+          "episodes": 300,
+          "mean_total_cost": 14.704416000000002,
+          "ci95_total_cost": [
+            13.203120033333333,
+            16.13330815
+          ],
+          "mean_execution_cost": 1.996082666666667,
+          "mean_terminal_loss": 12.708333333333334,
+          "mean_steps": 7.016666666666667,
+          "exact_accuracy": 0.47,
+          "escalation_rate": 0.5233333333333333,
+          "false_positive_rate": 0.0196078431372549,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    {
+      "loss_scale": 5.0,
+      "l_esc_fault": 50.0,
+      "l_fn_crit": 500.0,
+      "v_star_h3_exact": true,
+      "v_star_h3_lb": 38.07007729873971,
+      "v_star_h3_ub": 38.07007729873971,
+      "summaries": {
+        "P0_STATIC": {
+          "policy_id": "P0_STATIC",
+          "episodes": 300,
+          "mean_total_cost": 36.38805966666667,
+          "ci95_total_cost": [
+            32.56919873333334,
+            40.36261834166667
+          ],
+          "mean_execution_cost": 0.838059666666667,
+          "mean_terminal_loss": 35.55,
+          "mean_steps": 11.44,
+          "exact_accuracy": 0.3466666666666667,
+          "escalation_rate": 0.6066666666666667,
+          "false_positive_rate": 0.09803921568627451,
+          "false_negative_rate": 0.0
+        },
+        "P1_GREEDY_IG": {
+          "policy_id": "P1_GREEDY_IG",
+          "episodes": 300,
+          "mean_total_cost": 29.98065466666667,
+          "ci95_total_cost": [
+            25.352778133333334,
+            34.65999453333333
+          ],
+          "mean_execution_cost": 3.6306546666666666,
+          "mean_terminal_loss": 26.35,
+          "mean_steps": 9.906666666666666,
+          "exact_accuracy": 0.5466666666666666,
+          "escalation_rate": 0.38666666666666666,
+          "false_positive_rate": 0.17647058823529413,
+          "false_negative_rate": 0.0
+        },
+        "P2_EVSI": {
+          "policy_id": "P2_EVSI",
+          "episodes": 300,
+          "mean_total_cost": 29.930121,
+          "ci95_total_cost": [
+            26.26112881666667,
+            33.88605366666666
+          ],
+          "mean_execution_cost": 2.6301210000000004,
+          "mean_terminal_loss": 27.3,
+          "mean_steps": 8.12,
+          "exact_accuracy": 0.4766666666666667,
+          "escalation_rate": 0.5033333333333333,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        "P3_EC2": {
+          "policy_id": "P3_EC2",
+          "episodes": 300,
+          "mean_total_cost": 27.389819,
+          "ci95_total_cost": [
+            23.608610558333332,
+            31.423804291666663
+          ],
+          "mean_execution_cost": 6.889818999999999,
+          "mean_terminal_loss": 20.5,
+          "mean_steps": 10.116666666666667,
+          "exact_accuracy": 0.63,
+          "escalation_rate": 0.31666666666666665,
+          "false_positive_rate": 0.19607843137254902,
+          "false_negative_rate": 0.0
+        },
+        "P4_AXIOM_ROLLOUT": {
+          "policy_id": "P4_AXIOM_ROLLOUT",
+          "episodes": 300,
+          "mean_total_cost": 25.459283,
+          "ci95_total_cost": [
+            21.76899495833333,
+            29.021039283333334
+          ],
+          "mean_execution_cost": 5.575949666666666,
+          "mean_terminal_loss": 19.883333333333333,
+          "mean_steps": 9.2,
+          "exact_accuracy": 0.6366666666666667,
+          "escalation_rate": 0.31,
+          "false_positive_rate": 0.17647058823529413,
+          "false_negative_rate": 0.0
+        }
+      }
+    },
+    {
+      "loss_scale": 10.0,
+      "l_esc_fault": 100.0,
+      "l_fn_crit": 1000.0,
+      "v_star_h3_exact": true,
+      "v_star_h3_lb": 74.63856527456274,
+      "v_star_h3_ub": 74.63856527456274,
+      "summaries": {
+        "P0_STATIC": {
+          "policy_id": "P0_STATIC",
+          "episodes": 300,
+          "mean_total_cost": 70.70388866666666,
+          "ci95_total_cost": [
+            62.89597933333333,
+            78.582293275
+          ],
+          "mean_execution_cost": 0.8372220000000005,
+          "mean_terminal_loss": 69.86666666666666,
+          "mean_steps": 11.44,
+          "exact_accuracy": 0.35333333333333333,
+          "escalation_rate": 0.6,
+          "false_positive_rate": 0.0784313725490196,
+          "false_negative_rate": 0.0
+        },
+        "P1_GREEDY_IG": {
+          "policy_id": "P1_GREEDY_IG",
+          "episodes": 300,
+          "mean_total_cost": 58.357495666666665,
+          "ci95_total_cost": [
+            48.99102154166667,
+            67.6629064
+          ],
+          "mean_execution_cost": 3.657495666666667,
+          "mean_terminal_loss": 54.7,
+          "mean_steps": 9.906666666666666,
+          "exact_accuracy": 0.5366666666666666,
+          "escalation_rate": 0.3933333333333333,
+          "false_positive_rate": 0.17647058823529413,
+          "false_negative_rate": 0.0
+        },
+        "P2_EVSI": {
+          "policy_id": "P2_EVSI",
+          "episodes": 300,
+          "mean_total_cost": 53.624819333333335,
+          "ci95_total_cost": [
+            44.27043140000001,
+            63.02398425833333
+          ],
+          "mean_execution_cost": 6.191486,
+          "mean_terminal_loss": 47.43333333333333,
+          "mean_steps": 9.463333333333333,
+          "exact_accuracy": 0.62,
+          "escalation_rate": 0.31,
+          "false_positive_rate": 0.09803921568627451,
+          "false_negative_rate": 0.0
+        },
+        "P3_EC2": {
+          "policy_id": "P3_EC2",
+          "episodes": 300,
+          "mean_total_cost": 47.385782,
+          "ci95_total_cost": [
+            40.36553456666667,
+            55.238584516666656
+          ],
+          "mean_execution_cost": 6.985782,
+          "mean_terminal_loss": 40.4,
+          "mean_steps": 10.293333333333333,
+          "exact_accuracy": 0.63,
+          "escalation_rate": 0.32666666666666666,
+          "false_positive_rate": 0.13725490196078433,
+          "false_negative_rate": 0.0
+        },
+        "P4_AXIOM_ROLLOUT": {
+          "policy_id": "P4_AXIOM_ROLLOUT",
+          "episodes": 300,
+          "mean_total_cost": 50.71099566666666,
+          "ci95_total_cost": [
+            42.1198129,
+            58.67990508333333
+          ],
+          "mean_execution_cost": 7.877662333333334,
+          "mean_terminal_loss": 42.833333333333336,
+          "mean_steps": 9.956666666666667,
+          "exact_accuracy": 0.64,
+          "escalation_rate": 0.2866666666666667,
+          "false_positive_rate": 0.23529411764705882,
+          "false_negative_rate": 0.0
+        }
+      }
+    }
+  ],
+  "sqrt_plan_b3000": {
+    "item_ids": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A20",
+      "A21",
+      "A22",
+      "A23"
+    ],
+    "counts": [
+      21,
+      107,
+      16,
+      50,
+      20,
+      20,
+      2,
+      110,
+      48,
+      103,
+      5,
+      30,
+      4,
+      6,
+      19,
+      4,
+      8,
+      12,
+      6,
+      13,
+      2,
+      9,
+      2,
+      2
+    ],
+    "weights": [
+      382.33333333333337,
+      7146.666666666667,
+      146.66666666666669,
+      6158.333333333333,
+      160.55555555555557,
+      160.0,
+      8.0,
+      5658.333333333333,
+      6146.666666666667,
+      3575.7201646090534,
+      163.33333333333337,
+      4658.333333333333,
+      155.55555555555557,
+      1307.2,
+      1422.2222222222222,
+      646.6666666666667,
+      4667.222222222223,
+      4155.555555555556,
+      1735.1020408163265,
+      2646.6666666666665,
+      3.786008230452676,
+      1735.1020408163265,
+      146.66666666666666,
+      194.44444444444446
+    ],
+    "unit_costs": [
+      1.1072,
+      0.8944,
+      0.7056,
+      3.3376,
+      0.48,
+      0.48,
+      1.1264,
+      0.6736,
+      3.6608,
+      0.48,
+      4.9472,
+      6.4976,
+      6.6912,
+      32.7696,
+      4.7408,
+      23.0848,
+      62.4272,
+      32.7616,
+      39.816,
+      16.5856,
+      6.6832,
+      19.472,
+      43.2896,
+      67.1536
+    ],
+    "total_cost": 2999.856,
+    "budget": 3000.0,
+    "predicted_risk": 2367.421393487649,
+    "lambda_star": 0.6927679781513922
+  },
+  "uniform_b3000_n": 7,
+  "uniform_b3000_predicted_risk": 5909.014719632709,
+  "allocation_benchmark_interior": [
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 1500.0,
+      "actual_cal_cost": 1139.5968,
+      "mean_downstream_total_cost": 34.25290150000001,
+      "std_downstream_total_cost": 4.422530405376923,
+      "mean_spurious_healthy_chernoff": 0.041619699413720464,
+      "mean_resolution_rate": 0.3515277777777778
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 1500.0,
+      "actual_cal_cost": 1499.576,
+      "mean_downstream_total_cost": 33.211947125,
+      "std_downstream_total_cost": 2.854231176541082,
+      "mean_spurious_healthy_chernoff": 0.011546627268533036,
+      "mean_resolution_rate": 0.3670833333333334
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 1500.0,
+      "actual_cal_cost": 1499.9714,
+      "mean_downstream_total_cost": 32.66954475,
+      "std_downstream_total_cost": 2.1889011480425107,
+      "mean_spurious_healthy_chernoff": 0.01664399971802117,
+      "mean_resolution_rate": 0.352797619047619
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 1500.0,
+      "actual_cal_cost": 1499.9714,
+      "mean_downstream_total_cost": 32.483999624999996,
+      "std_downstream_total_cost": 1.884831391827602,
+      "mean_spurious_healthy_chernoff": 0.02463192533376917,
+      "mean_resolution_rate": 0.35996891996892
+    },
+    {
+      "strategy": "Uniform_Jeffreys",
+      "budget": 3000.0,
+      "actual_cal_cost": 2659.0591999999997,
+      "mean_downstream_total_cost": 32.026810875,
+      "std_downstream_total_cost": 2.3177595040323316,
+      "mean_spurious_healthy_chernoff": 0.018173305187222766,
+      "mean_resolution_rate": 0.3390696438064859
+    },
+    {
+      "strategy": "Sqrt_PerAction_Sym",
+      "budget": 3000.0,
+      "actual_cal_cost": 2999.8559999999998,
+      "mean_downstream_total_cost": 32.18697225,
+      "std_downstream_total_cost": 3.7660100793222973,
+      "mean_spurious_healthy_chernoff": 0.004632324976267547,
+      "mean_resolution_rate": 0.3807167832167832
+    },
+    {
+      "strategy": "Sqrt_PerCell_Naive",
+      "budget": 3000.0,
+      "actual_cal_cost": 2999.9726999999993,
+      "mean_downstream_total_cost": 31.97279525,
+      "std_downstream_total_cost": 2.5829134153313547,
+      "mean_spurious_healthy_chernoff": 0.00826199727679109,
+      "mean_resolution_rate": 0.35445906432748536
+    },
+    {
+      "strategy": "Sqrt_PerCell_EmpBayes",
+      "budget": 3000.0,
+      "actual_cal_cost": 2999.9726999999993,
+      "mean_downstream_total_cost": 32.046221125,
+      "std_downstream_total_cost": 1.6952513400500229,
+      "mean_spurious_healthy_chernoff": 0.009490114672478199,
+      "mean_resolution_rate": 0.37965909090909084
+    }
+  ]
+}

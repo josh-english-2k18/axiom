@@ -152,6 +152,7 @@ def _run_ddp_action_once(
             seq_len=64,
             vocab_size=MICRO_CONFIG.vocab_size,
             device=device,
+            structured=True,
         )
         opt.zero_grad()
         logits = ddp_model(x, hooks=fault)

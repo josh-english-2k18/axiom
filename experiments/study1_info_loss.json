@@ -1,0 +1,205 @@
+{
+  "device": "cuda:0",
+  "reps_per_state": 12,
+  "seed": 5000,
+  "transformations": [
+    {
+      "transform_id": "T1_collective_barrier",
+      "description": "DDP barrier: pre-AllReduce rank skew (T0,T1) -> post-AllReduce synced step skew max(T0,T1)+C",
+      "fault_states": [
+        "F00",
+        "F02",
+        "F15"
+      ],
+      "samples_per_state": 12,
+      "h_fault_bits": 1.584962500721156,
+      "mi_pre_bits": 0.7249962630586075,
+      "mi_post_bits": 0.7697084984596301,
+      "mi_joint_bits": 1.1384615584670739,
+      "info_loss_bits": 0.3687530600074438,
+      "info_loss_ci95": [
+        0.1539989465948539,
+        0.6004706077059644
+      ],
+      "retention_ratio": 1.061672366713162,
+      "raw_summary": {
+        "f15_mean_pre_skew": 10.03767921350137,
+        "f15_mean_post_skew": 1.0032770136637805,
+        "f00_mean_pre_skew": 1.0769540494552994,
+        "f00_mean_post_skew": 1.0112560995120308
+      }
+    },
+    {
+      "transform_id": "T2_gradient_averaging",
+      "description": "DDP AllReduce: pre-sync per-rank grad norm asymmetry -> post-AllReduce averaged scalar grad norm",
+      "fault_states": [
+        "F00",
+        "F03",
+        "F14"
+      ],
+      "samples_per_state": 12,
+      "h_fault_bits": 1.584962500721156,
+      "mi_pre_bits": 0.896240625180289,
+      "mi_post_bits": 1.1258145836939113,
+      "mi_joint_bits": 1.3180280430979114,
+      "info_loss_bits": 0.19221345940400014,
+      "info_loss_ci95": [
+        0.062438242441414216,
+        0.4020845133962337
+      ],
+      "retention_ratio": 1.2561521449303203,
+      "raw_summary": {
+        "f14_mean_pre_asymmetry": 0.9181087556518714,
+        "f00_mean_pre_asymmetry": 0.044182664113043994,
+        "f14_mean_post_avg_norm": 0.7477691968282064,
+        "f00_mean_post_avg_norm": 0.9621847520271937
+      }
+    },
+    {
+      "transform_id": "T3_scalar_loss_reduction",
+      "description": "Cross-entropy reduction: full (fwd, bwd) tensor errors -> scalar loss delta |L - L_ref|",
+      "fault_states": [
+        "F00",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ],
+      "samples_per_state": 12,
+      "h_fault_bits": 2.807354922057604,
+      "mi_pre_bits": 2.034048681920604,
+      "mi_post_bits": 1.1781213223188691,
+      "mi_joint_bits": 2.2485643992268356,
+      "info_loss_bits": 1.0704430769079665,
+      "info_loss_ci95": [
+        0.9058715938992011,
+        1.2790520543754087
+      ],
+      "retention_ratio": 0.5792001601487999,
+      "raw_summary": {
+        "f03_mean_bwd_rel_l2": 1.801578043163909,
+        "f03_mean_loss_delta": 2.1775713661871995e-07,
+        "f08_mean_bwd_rel_l2": 0.5315307257414286,
+        "f08_mean_loss_delta": 2.1052021400199314e-07
+      }
+    },
+    {
+      "transform_id": "T4_forward_only_projection",
+      "description": "Forward-only monitoring: (fwd, bwd) error vector -> forward logit error alone (hides F03/F08)",
+      "fault_states": [
+        "F00",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ],
+      "samples_per_state": 12,
+      "h_fault_bits": 2.807354922057604,
+      "mi_pre_bits": 2.034048681920604,
+      "mi_post_bits": 1.327222469262175,
+      "mi_joint_bits": 2.034048681920604,
+      "info_loss_bits": 0.7068262126584288,
+      "info_loss_ci95": [
+        0.6007336838715757,
+        0.8326684832487884
+      ],
+      "retention_ratio": 0.6525028044112374,
+      "raw_summary": {
+        "f03_mean_fwd_rel_l2": 3.771178618835476e-07,
+        "f08_mean_fwd_rel_l2": 3.7871844655480665e-07
+      }
+    },
+    {
+      "transform_id": "T5_cumulative_telemetry",
+      "description": "Telemetry aggregation: per-step Dynamo frame delta -> cumulative process frame counter (>=5 alarm)",
+      "fault_states": [
+        "F00",
+        "F11",
+        "F13"
+      ],
+      "samples_per_state": 5,
+      "h_fault_bits": 1.584962500721156,
+      "mi_pre_bits": 0.9182958340544893,
+      "mi_post_bits": 0.0,
+      "mi_joint_bits": 0.9182958340544893,
+      "info_loss_bits": 0.9182958340544893,
+      "info_loss_ci95": [
+        0.9182958340544893,
+        0.9182958340544893
+      ],
+      "retention_ratio": 0.0,
+      "raw_summary": {
+        "f00_mean_delta": 1.0,
+        "f13_mean_delta": 6.0,
+        "f00_mean_cumul": 15.0,
+        "f13_mean_cumul": 40.0
+      }
+    }
+  ],
+  "pipeline_and_placement": {
+    "fault_subset": [
+      "F00",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "h_fault_bits": 2.807354922057604,
+    "stages_bits": {
+      "full_fwd_plus_bwd_tensors": 2.034048681920604,
+      "backward_grad_tensors_only": 1.6253491072973905,
+      "forward_logit_tensors_only": 1.327222469262175,
+      "scalar_training_loss_only": 1.1781213223188691
+    },
+    "optimal_placement_curve": [
+      {
+        "budget": 0.15,
+        "selected_nodes": [
+          "N_scalar_loss"
+        ],
+        "total_overhead_cost": 0.1,
+        "joint_mi_bits": 1.1781213223188691,
+        "entropy_bits": 2.807354922057604,
+        "coverage_fraction": 0.4196552822951879
+      },
+      {
+        "budget": 0.4,
+        "selected_nodes": [
+          "N_fwd_logit_tensor"
+        ],
+        "total_overhead_cost": 0.35,
+        "joint_mi_bits": 1.327222469262175,
+        "entropy_bits": 2.807354922057604,
+        "coverage_fraction": 0.4727661824424428
+      },
+      {
+        "budget": 0.5,
+        "selected_nodes": [
+          "N_fwd_logit_tensor",
+          "N_scalar_loss"
+        ],
+        "total_overhead_cost": 0.44999999999999996,
+        "joint_mi_bits": 1.6305620332139812,
+        "entropy_bits": 2.807354922057604,
+        "coverage_fraction": 0.5808179152562897
+      },
+      {
+        "budget": 0.85,
+        "selected_nodes": [
+          "N_scalar_loss",
+          "N_joint_fwd_bwd"
+        ],
+        "total_overhead_cost": 0.85,
+        "joint_mi_bits": 2.2485643992268356,
+        "entropy_bits": 2.807354922057604,
+        "coverage_fraction": 0.8009547996798309
+      }
+    ]
+  }
+}

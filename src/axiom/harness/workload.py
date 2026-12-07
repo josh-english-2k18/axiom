@@ -330,10 +330,24 @@ def make_synthetic_batch(
     seq_len: int = 128,
     vocab_size: int = 512,
     device: torch.device | str = "cpu",
+    structured: bool = False,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """Deterministic synthetic token batch (inputs, next-token targets)."""
+    """Deterministic synthetic token batch (inputs, next-token targets).
+
+    When `structured=True`, generates a learnable modular-progression sequence so
+    short 15-step training segments (e.g. A23) exhibit clear healthy loss reduction.
+    """
     gen = torch.Generator(device="cpu").manual_seed(seed)
-    tokens = torch.randint(0, vocab_size, (batch_size, seq_len + 1), generator=gen, dtype=torch.long)
+    if structured:
+        # Learnable periodic/offset motif mixed with small vocab subset (32 active tokens)
+        active_v = min(32, vocab_size)
+        starts = torch.randint(0, active_v, (batch_size, 1), generator=gen, dtype=torch.long)
+        steps = torch.arange(0, seq_len + 1, dtype=torch.long).unsqueeze(0)
+        tokens = (starts + steps * 3) % active_v
+    else:
+        tokens = torch.randint(
+            0, vocab_size, (batch_size, seq_len + 1), generator=gen, dtype=torch.long
+        )
     x = tokens[:, :-1].to(device)
     y = tokens[:, 1:].to(device)
     return x, y
