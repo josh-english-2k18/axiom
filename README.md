@@ -58,3 +58,7 @@ PYTHONPATH=src .venv/bin/python -m axiom.planner.evaluate_channel --channel expe
 ## Independence
 
 This repository is an independent personal research project developed solely on personal hardware, accounts, and public/synthetic data, decoupled from Chronicle, Ninth Signal, and Xaede.
+
+## License
+
+Released under the [MIT License](LICENSE).
