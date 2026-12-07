@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiom"
+version = "0.1.0"
+description = "Project AXIOM: The Information Theory of Computational Validation"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Josh English" }]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+torch-mac = [
+    "torch>=2.5",
+]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "mps: requires Apple Silicon MPS backend",
+    "cuda: requires NVIDIA CUDA GPU",
+    "multi_gpu: requires >=2 CUDA GPUs",
+    "remote: dispatches to lambda-vector-ai over SSH",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

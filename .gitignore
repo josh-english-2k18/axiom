@@ -1,0 +1,37 @@
+# Python / environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS & editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Bulk experiment outputs & caches (keep small curated manifests only)
+artifacts/
+data/raw/
+data/calibration_runs/
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.parquet
+*.sqlite
+*.db
+
+# Secrets / local env
+.env
+.env.*
+*.pem
+*.key
