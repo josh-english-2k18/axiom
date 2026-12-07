@@ -29,7 +29,7 @@
 
 | Property | Verified value |
 | --- | --- |
-| Host / access | `lambda-vector-ai` (`192.168.50.254` via Ed25519 SSH key) |
+| Host / access | `lambda-vector-ai` (private LAN via Ed25519 SSH key) |
 | OS / kernel | Ubuntu 24.04.5 LTS / Linux `7.0.0-44-generic x86_64` |
 | CPU | AMD Ryzen Threadripper PRO 3995WX (64 cores / 128 threads, 1 socket, 1 NUMA node) |
 | Memory | 251 GiB RAM (246 GiB available at inspection; 0 B swap used) |

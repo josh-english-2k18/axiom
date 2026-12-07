@@ -6,13 +6,14 @@ Uses key-authenticated non-interactive SSH against the dedicated remote AXIOM ve
 
 from __future__ import annotations
 
+import os
 import subprocess
 import time
 
 from axiom.core.models import Observation
 
-REMOTE_HOST = "lambda-vector-ai"
-REMOTE_ROOT = "/home/josh/files/projects/axiom"
+REMOTE_HOST = os.environ.get("AXIOM_REMOTE_HOST", "lambda-vector-ai")
+REMOTE_ROOT = os.environ.get("AXIOM_REMOTE_ROOT", "/home/josh/files/projects/axiom")
 REMOTE_PYTHON = f"{REMOTE_ROOT}/.venv/bin/python"
 
 

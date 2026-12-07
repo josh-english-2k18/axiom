@@ -22,6 +22,7 @@ where $R(b) = \min_{d \in D} \sum_{f \in F} b(f) L(d, f)$ is the terminal decisi
 - [docs/MATH_SPEC.md](docs/MATH_SPEC.md) — formal mathematical model, action semantics, solver bounds, and recursive learning formulation
 - [docs/BENCHMARK_SPEC.md](docs/BENCHMARK_SPEC.md) — 16-fault × 24-action benchmark design, symptom clusters, calibration protocol, and blinding contract
 - [docs/HARDWARE_INVENTORY.md](docs/HARDWARE_INVENTORY.md) — verified heterogeneous lab topology (Apple M4 Max + Linux dual RTX 4090)
+- [docs/CAMPAIGN_1_RESULTS.md](docs/CAMPAIGN_1_RESULTS.md) — first empirical results: 4,016-run heterogeneous calibration, Chernoff audit, 3-regime `P0`–`P5` shootout vs. certified $V^*$, and 13/13 live blinded 2×4090 fault diagnosis
 - `src/axiom/`
   - `core/` — typed schemas for hypotheses, actions, observations, dual cost accounting (compute + inference), belief states, and evidence ledgers
   - `harness/` — reproducible local (macOS CPU/MPS) and remote (`lambda-vector-ai` CUDA/Triton/DDP) execution runners
