@@ -31,6 +31,23 @@ where $R(b) = \min_{d \in D} \sum_{f \in F} b(f) L(d, f)$ is the terminal decisi
   - `agents/` — frontier-agent adapters, adversarial verification, and executable-knowledge compilation (Phase 3+)
 - `tests/` — mathematical invariant tests, blinding-boundary tests, and unit tests
 
+## Quickstart
+
+```bash
+# Run local unit tests (CPU + Apple Silicon MPS) and linter
+.venv/bin/pytest -v
+.venv/bin/ruff check src tests
+
+# Run a single diagnostic probe locally or on CUDA
+PYTHONPATH=src .venv/bin/python -m axiom.harness.runner --action A07 --state F05 --seed 1010 --device cpu
+
+# Run empirical channel calibration (local or on lambda-vector-ai)
+PYTHONPATH=src .venv/bin/python -m axiom.harness.calibrate --device cuda:0 --det-reps 5 --stoch-reps 15 --out experiments/channel_pilot.json
+
+# Evaluate competing policies (P0-P5) against certified V* bounds
+PYTHONPATH=src .venv/bin/python -m axiom.planner.evaluate_channel --channel experiments/channel_pilot.json --episodes 300
+```
+
 ## Independence
 
 This repository is an independent personal research project developed solely on personal hardware, accounts, and public/synthetic data, decoupled from Chronicle, Ninth Signal, and Xaede.
