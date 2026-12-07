@@ -336,15 +336,15 @@ def test_reference_solver_exactness_and_executable_knowledge_monotonicity() -> N
         policies=policies,
         prior=b0,
         budget=6.0,
-        num_episodes=200,
+        num_episodes=600,
         seed=3000,
         healthy_state_ids={"H0"},
         max_steps=4,
     )
     opt_summary = summaries["P5_OPT_REF"]
-    # Certified V* must fall comfortably near empirical 95% CI of P5_OPT_REF
+    # Certified V* must fall comfortably near empirical mean of P5_OPT_REF
     assert opt_summary.mean_total_cost <= summaries["P0_STATIC"].mean_total_cost + 0.5
-    assert abs(opt_summary.mean_total_cost - res_base.upper_bound) < 1.0
+    assert abs(opt_summary.mean_total_cost - res_base.upper_bound) < 0.75
 
     # Executable Knowledge Theorem: add a newly compiled cheap deterministic L0 probe for F1
     new_action = ActionSpec(

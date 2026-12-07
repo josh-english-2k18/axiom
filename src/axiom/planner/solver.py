@@ -135,13 +135,16 @@ class ReferencePOMDPSolver:
 
         self._nodes += 1
 
-        best_ub = min(risk, alpha_cap)
+        # Keep true incumbent upper bound initialized to stopping risk (NEVER clamp to alpha_cap,
+        # otherwise a fail-high cutoff falsely looks like an exact stop with best_action=None!).
+        best_ub = risk
         best_action: int | None = None
         action_lbs: list[float] = [risk]
 
         for a_idx in self._action_ordering(state, allowed):
+            cutoff = min(best_ub, alpha_cap)
             cost = self.channel.action_specs[a_idx].nominal_cost
-            if cost + self._clairvoyant_floor(state.belief) >= best_ub - 1e-12:
+            if cost + self._clairvoyant_floor(state.belief) >= cutoff - 1e-12:
                 action_lbs.append(cost + self._clairvoyant_floor(state.belief))
                 continue
 
@@ -167,7 +170,7 @@ class ReferencePOMDPSolver:
 
             # Quick 1-step lower bound check across all branches before recursing
             q_lb = cost + sum(p_y * c_lb0 for p_y, _, c_lb0 in branches)
-            if q_lb >= best_ub - 1e-12:
+            if q_lb >= cutoff - 1e-12:
                 action_lbs.append(q_lb)
                 continue
 
@@ -180,8 +183,7 @@ class ReferencePOMDPSolver:
 
             for p_y, child_state, c_lb0 in branches:
                 rem_lb -= p_y * c_lb0
-                # Maximum allowable child value before this action cannot beat best_ub
-                child_cap = (best_ub - acc_lb - rem_lb) / p_y
+                child_cap = (cutoff - acc_lb - rem_lb) / p_y
                 if child_cap <= c_lb0 + 1e-12:
                     acc_lb += p_y * c_lb0
                     acc_ub = float("inf")
@@ -190,7 +192,7 @@ class ReferencePOMDPSolver:
                 c_lb, c_ub, _ = self._search(child_state, depth_left - 1, child_cap)
                 acc_lb += p_y * c_lb
                 acc_ub += p_y * c_ub
-                if acc_lb >= best_ub - 1e-12:
+                if acc_lb >= cutoff - 1e-12:
                     pruned = True
                     break
 
@@ -200,16 +202,19 @@ class ReferencePOMDPSolver:
                 best_action = a_idx
 
         node_lb = min(min(action_lbs), best_ub)
-        # Only cache exact or unpruned bounds (when alpha_cap didn't artificially truncate best_ub)
-        if best_ub < alpha_cap - 1e-12 or abs(node_lb - best_ub) <= 1e-9:
+        # ONLY cache when the true optimal value strictly beat alpha_cap (not a fail-high cutoff!)
+        if best_ub < alpha_cap - 1e-12 and not self._hit_node_limit:
             self._cache[key] = (node_lb, best_ub, best_action)
         return node_lb, best_ub, best_action
 
-    def solve(self, state: PlannerState, *, depth_left: int | None = None) -> SolveResult:
+    def solve(
+        self, state: PlannerState, *, depth_left: int | None = None, reuse_cache: bool = False
+    ) -> SolveResult:
         """Compute certified [V_LB, V_UB] and optimal next action from `state`."""
         self._nodes = 0
         self._hit_node_limit = False
-        self._cache.clear()
+        if not reuse_cache:
+            self._cache.clear()
         d = self.max_depth if depth_left is None else depth_left
         risk, _, _ = self.loss_matrix.terminal_risk(state.belief)
         lb, ub, best_a = self._search(state, d, risk + 1e-9)
@@ -224,7 +229,7 @@ class ReferencePOMDPSolver:
 
     def select(self, state: PlannerState) -> PolicyChoice:
         depth_left = max(0, self.max_depth - state.steps_taken)
-        res = self.solve(state, depth_left=depth_left)
+        res = self.solve(state, depth_left=depth_left, reuse_cache=True)
         if res.optimal_action_idx is None:
             return PolicyChoice(
                 stop=True,

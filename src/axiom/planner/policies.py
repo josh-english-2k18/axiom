@@ -320,17 +320,23 @@ class EC2Policy:
         return float(0.5 * (belief @ self._edge_weights @ belief))
 
     def expected_edge_cut(self, belief: np.ndarray, action_idx: int) -> float:
-        """Expected reduction in cross-class potential Phi(b) - E_Y[Phi(b^{a, Y})]."""
-        phi_now = self.cross_class_potential(belief)
+        """Vectorized expected reduction in cross-class potential Phi(b) - E_Y[Phi(b^{a, Y})]."""
+        phi_now = float(0.5 * (belief @ self._edge_weights @ belief))
         if phi_now <= 1e-12:
             return 0.0
         k_y = len(self.channel.action_specs[action_idx].outcome_alphabet)
-        exp_phi = 0.0
-        for y_idx in range(k_y):
-            post, p_y = self.channel.bayes_update(belief, action_idx, y_idx)
-            if p_y <= 0.0:
-                continue
-            exp_phi += p_y * self.cross_class_potential(post)
+        # P: (M, k_y); unnorm: (M, k_y) where col y is b * P(.|f, a)
+        P = self.channel.probs[action_idx, :, :k_y]
+        unnorm = belief[:, None] * P
+        p_y = unnorm.sum(axis=0)  # (k_y,)
+        mask = p_y > 1e-12
+        if not np.any(mask):
+            return 0.0
+        # For each y: p_y * 0.5 * (post^T W post) = 0.5 * (unnorm_y^T W unnorm_y) / p_y
+        U = unnorm[:, mask]  # (M, k_active)
+        WU = self._edge_weights @ U  # (M, k_active)
+        quad = np.sum(U * WU, axis=0)  # (k_active,)
+        exp_phi = float(0.5 * np.sum(quad / p_y[mask]))
         return max(0.0, phi_now - exp_phi)
 
     def select(self, state: PlannerState) -> PolicyChoice:
@@ -389,8 +395,9 @@ class AxiomRolloutPolicy:
         loss_matrix: LossMatrix,
         *,
         lookahead_depth: int = 2,
-        beam_width: int = 8,
-        rollout_max_steps: int = 4,
+        beam_width: int = 6,
+        rollout_max_steps: int = 2,
+        branch_prob_floor: float = 0.01,
         max_steps: int | None = None,
         policy_id: str = "P4_AXIOM_ROLLOUT",
     ) -> None:
@@ -400,8 +407,11 @@ class AxiomRolloutPolicy:
         self.lookahead_depth = lookahead_depth
         self.beam_width = beam_width
         self.rollout_max_steps = rollout_max_steps
+        self.branch_prob_floor = branch_prob_floor
         self.max_steps = max_steps
         self._ec2 = EC2Policy(channel, loss_matrix, risk_threshold=0.05, min_edge_cut_per_cost=0.01)
+        self._rollout_cache: dict[tuple[bytes, tuple[int, ...], int], float] = {}
+        self._bellman_cache: dict[tuple[bytes, tuple[int, ...], int, int], tuple[float, int | None]] = {}
 
     def _candidate_beam(self, state: PlannerState, allowed: list[int]) -> list[int]:
         if len(allowed) <= self.beam_width:
@@ -415,16 +425,22 @@ class AxiomRolloutPolicy:
         return [a for _, a in scored[: self.beam_width]]
 
     def _rollout_value(self, state: PlannerState, remaining_rollout: int) -> float:
-        """Expected cost under deterministic-tree rollout of the EC2 base policy."""
+        """Memoized expected cost under EC2 rollout (prunes negligible tail branches to R(post))."""
         risk, _, _ = self.loss_matrix.terminal_risk(state.belief)
         if remaining_rollout <= 0 or risk <= 0.05:
             return risk
+        key = (np.round(state.belief, 5).tobytes(), state.action_counts, remaining_rollout)
+        cached = self._rollout_cache.get(key)
+        if cached is not None:
+            return cached
         choice = self._ec2.select(state)
         if choice.stop or choice.action_idx is None:
+            self._rollout_cache[key] = risk
             return risk
         a_idx = choice.action_idx
         cost = self.channel.action_specs[a_idx].nominal_cost
         if cost >= risk:
+            self._rollout_cache[key] = risk
             return risk
         next_counts = list(state.action_counts)
         next_counts[a_idx] += 1
@@ -435,6 +451,10 @@ class AxiomRolloutPolicy:
             post, p_y = self.channel.bayes_update(state.belief, a_idx, y_idx)
             if p_y <= 1e-12:
                 continue
+            if p_y < self.branch_prob_floor:
+                r_tail, _, _ = self.loss_matrix.terminal_risk(post)
+                exp_val += p_y * r_tail
+                continue
             next_state = PlannerState(
                 belief=post,
                 action_counts=next_counts_t,
@@ -442,7 +462,9 @@ class AxiomRolloutPolicy:
                 steps_taken=state.steps_taken + 1,
             )
             exp_val += p_y * self._rollout_value(next_state, remaining_rollout - 1)
-        return min(risk, exp_val)
+        val = min(risk, exp_val)
+        self._rollout_cache[key] = val
+        return val
 
     def _bellman_value(self, state: PlannerState, depth: int) -> tuple[float, int | None]:
         risk, _, _ = self.loss_matrix.terminal_risk(state.belief)
@@ -453,6 +475,16 @@ class AxiomRolloutPolicy:
         allowed = admissible_actions(state, self.channel.action_specs, max_steps=self.max_steps)
         if not allowed:
             return risk, None
+
+        b_key = (
+            np.round(state.belief, 5).tobytes(),
+            state.action_counts,
+            round(state.remaining_budget * 100),
+            depth,
+        )
+        cached_b = self._bellman_cache.get(b_key)
+        if cached_b is not None:
+            return cached_b
 
         best_val = risk
         best_action: int | None = None
@@ -469,6 +501,10 @@ class AxiomRolloutPolicy:
                 post, p_y = self.channel.bayes_update(state.belief, a_idx, y_idx)
                 if p_y <= 1e-12:
                     continue
+                if p_y < self.branch_prob_floor:
+                    r_tail, _, _ = self.loss_matrix.terminal_risk(post)
+                    q_val += p_y * r_tail
+                    continue
                 next_state = PlannerState(
                     belief=post,
                     action_counts=next_counts_t,
@@ -482,9 +518,15 @@ class AxiomRolloutPolicy:
             if q_val < best_val:
                 best_val = q_val
                 best_action = a_idx
-        return best_val, best_action
+        res = (best_val, best_action)
+        self._bellman_cache[b_key] = res
+        return res
 
     def select(self, state: PlannerState) -> PolicyChoice:
+        if len(self._rollout_cache) > 50_000:
+            self._rollout_cache.clear()
+        if len(self._bellman_cache) > 50_000:
+            self._bellman_cache.clear()
         risk, _, _ = self.loss_matrix.terminal_risk(state.belief)
         val, best_action = self._bellman_value(state, self.lookahead_depth)
         if best_action is None:

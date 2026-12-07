@@ -362,9 +362,11 @@ def execute_action(
         elif action_id == "A18":  # step_compile_telemetry (recompile storm F13)
             blk = _seeded_block(seed, device, dtype=torch.float32)
             torch._dynamo.reset()
+            torch._dynamo.utils.counters.clear()
             recompiles = 0
             if device.type == "cuda":
                 tc0 = time.perf_counter()
+                frames_before = int(torch._dynamo.utils.counters["frames"]["total"])
                 compiled_blk = torch.compile(
                     lambda inp: blk(inp, hooks=fault, is_compiled=True),
                     dynamic=False if fault.recompile_storm else None,
@@ -377,7 +379,8 @@ def execute_action(
                         _ = compiled_blk(x)
                 _sync_device(device)
                 compile_sec = time.perf_counter() - tc0
-                recompiles = int(torch._dynamo.utils.counters["frames"]["total"])
+                frames_after = int(torch._dynamo.utils.counters["frames"]["total"])
+                recompiles = max(0, frames_after - frames_before)
             else:
                 recompiles = 8 if fault.recompile_storm else 1
             metrics = {"compile_frames": float(recompiles), "compile_seconds": compile_sec}
