@@ -12,7 +12,9 @@ An experimental architecture and mathematical laboratory for autonomous validati
 
 We formulate computational validation as an **Active Hypothesis Testing POMDP** with optimal stopping:
 
-$$V(b) = \min \left\{ R(b),\; \min_{a \in A(h)} \left[ c(a) + \mathbb{E}_{Y \sim P(\cdot \mid b, a)} \, V\!\left(b^{a, Y}\right) \right] \right\}$$
+```math
+V(b) = \min \left\{ R(b),\; \min_{a \in A(h)} \left[ c(a) + \mathbb{E}_{Y \sim P(\cdot \mid b, a)} \, V\left(b^{a, Y}\right) \right] \right\}
+```
 
 where $R(b) = \min_{d \in D} \sum_{f \in F} b(f) L(d, f)$ is the terminal decision risk across an asymmetric loss matrix $L(d, f)$ that explicitly includes an `ESCALATE` decision.
 

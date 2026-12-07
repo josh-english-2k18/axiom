@@ -11,7 +11,9 @@
 
 For any computational transformation $X_{\text{post}} = g_v(X_{\text{pre}})$ inside a distributed PyTorch training graph, how many **actual bits of fault information** are destroyed by $g_v$, as measured by:
 
-$$\mathcal{D}_v = I(F; X_{\text{pre}} \mid X_{\text{post}}) = I(F; X_{\text{pre}}, X_{\text{post}}) - I(F; X_{\text{post}})$$
+```math
+\mathcal{D}_v = I(F; X_{\text{pre}} \mid X_{\text{post}}) = I(F; X_{\text{pre}}, X_{\text{post}}) - I(F; X_{\text{post}})
+```
 
 and where should a budget-constrained observability system place instrumentation nodes $S^* \subseteq V$ to maximize joint mutual information $I(F; X_S)$?
 

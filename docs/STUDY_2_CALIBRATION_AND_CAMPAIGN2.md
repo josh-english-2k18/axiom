@@ -10,7 +10,9 @@
 
 Given per-item downstream decision importance $w_i$, unit calibration cost $c_i$, smoothing denominator $\kappa_i = 2$, and calibration budget $B$:
 
-$$\min_{\{n_i \ge n_{\min}\}} \sum_i \frac{w_i}{n_i + \kappa_i} \quad \text{s.t.} \quad \sum_i c_i n_i \le B \implies n_i^*(\lambda) = \max\!\left(n_{\min},\; \sqrt{\frac{w_i}{\lambda c_i}} - \kappa_i\right).$$
+```math
+\min_{\{n_i \ge n_{\min}\}} \sum_i \frac{w_i}{n_i + \kappa_i} \quad \text{s.t.} \quad \sum_i c_i n_i \le B \implies n_i^*(\lambda) = \max\left(n_{\min},\; \sqrt{\frac{w_i}{\lambda c_i}} - \kappa_i\right).
+```
 
 ### Empirical Allocation Plan at $B = 3{,}000$ Normalized Units
 At the exact same calibration budget ($B = 3{,}000$), **uniform allocation** affords $n = 7$ reps/state across all 24 actions (predicted calibration risk `5909.0`), while **Square-Root Allocation** achieves predicted risk **`2367.4` (`59.9%` risk reduction)**:

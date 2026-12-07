@@ -22,7 +22,9 @@ Evaluated across a balanced 8-state blinded panel spanning all 5 symptom cluster
 ### Intelligence Composition Interaction ($S_{\text{interaction}}$)
 Defining utility $U = -\text{ComputeTotalCost}$:
 
-$$S_{\text{interaction}} = U(\text{C4\_HYBRID}) - U(\text{C2\_INFORMED}) - U(\text{C3\_AXIOM}) + U(\text{C0\_BASELINE}) = \mathbf{+68.89}.$$
+```math
+S_{\text{interaction}} = U(\text{C4\_HYBRID}) - U(\text{C2\_INFORMED}) - U(\text{C3\_AXIOM}) + U(\text{C0\_BASELINE}) = \mathbf{+68.89}.
+```
 
 **Two critical, non-trivial findings:**
 1. **Why $S_{\text{interaction}} = +68.89$ is strongly positive relative to the LLM:** Giving an LLM (`C2`) the calibrated channel table without Bayesian belief tracking cut its compute spend 60% (`2.16 → 0.86`), but it still miscalibrated confidence—accepting `F14` (500 FN loss) and over-predicting `F12`. Adding AXIOM’s planner advice (`C4_HYBRID`) slashed LLM total cost by **68.8%** (`122.73 → 38.28`) and eliminated all catastrophic false negatives and misdiagnoses.
